@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JS Dynamic Slider</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .slider {
+      width: 700px;
+      height: 400px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .slides {
+      display: flex;
+      transition: 0.5s;
+    }
+
+    .slide {
+      min-width: 100%;
+      position: relative;
+      color: white;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      filter: brightness(60%);
+    }
+
+    .content {
+      position: absolute;
+      bottom: 50px;
+      left: 40px;
+    }
+
+    .content h2 {
+      margin: 0 0 10px;
+    }
+
+    .content p {
+      font-size: 14px;
+      width: 80%;
+    }
+
+    .content button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border: none;
+      background: #ff4d4d;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 30px;
+      background: rgba(235, 87, 87, 0.5);
+      color: white;
+      border: none;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    .prev {
+       left: 10px;
+      }
+    .next { 
+      right: 10px; 
+    }
+
+    .active {
+      background: #ff4d4d;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="slider">
+  <div class="slides" id="slides"></div>
+
+  <button class="nav prev" onclick="prevSlide()">&#10094;</button>
+  <button class="nav next" onclick="nextSlide()">&#10095;</button>
+
+  <div class="dots" id="dots"></div>
+</div>
+
+<script>
+
+  const sliderData = [
+    {
+      img: "C:/Users/venka/.vscode/image slider(Carousel)/images/1.png",
+      title: "Taj Mahal",
+      desc: "It is a beautiful white marble mausoleum in Agra, India, built by Emperor Shah Jahan in memory of his wife Mumtaz Mahal.."
+    },
+    {
+      img: "C:/Users/venka/.vscode/image slider(Carousel)/images/2.png",
+      title: "Colosseum",
+      desc: "The Colosseum in Rome was built in the first century by order of the Emperor Vespasian. "
+    },
+    {
+      img: "C:/Users/venka/.vscode/image slider(Carousel)/images/3.png",
+      title: "Stonehenge,",
+      desc: "An ancient stone circle located in Wiltshire, England."
+    },
+    {
+      img: "C:/Users/venka/.vscode/image slider(Carousel)/images/4.png",
+      title: "Eiffel Tower",
+      desc: "The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building, and the tallest structure in Paris"
+    },
+    {
+      img: "C:/Users/venka/.vscode/image slider(Carousel)/images/5.png",
+      title: "Thebes",
+      desc: "Thebes is one of the famed cities of antiquity. Its remains, some of which date back to the 11th dynasty (2081–1939 BCE) of ancient Egypt, lie on both sides of the Nile River in what is now the modern-day country of Egypt."
+    }
+  ];
+
+  const slidesContainer = document.getElementById("slides");
+  
+  let currentIndex = 0;
+
+  sliderData.forEach((item, index) => {
+
+    let slide = document.createElement("div");
+    slide.className = "slide";
+
+    slide.innerHTML = `
+      <img src="${item.img}">
+      <div class="content">
+        <h2>${item.title}</h2>
+        <p>${item.desc}</p>
+        <button onclick="readMore(${index})">Read More</button>
+      </div>
+    `;
+
+    slidesContainer.appendChild(slide);
+
+  });
+
+  function updateSlider() {
+    slidesContainer.style.transform = 
+      "translateX(-" + (currentIndex * 100) + "%)";
+  }
+
+  function nextSlide() {
+    currentIndex++;
+    if (currentIndex >= sliderData.length) {
+      currentIndex = 0;
+    }
+    updateSlider();
+  }
+
+  function prevSlide() {
+    currentIndex--;
+    if (currentIndex < 0) {
+      currentIndex = sliderData.length - 1;
+    }
+    updateSlider();
+  }
+
+  function readMore(index) {
+    alert("Read more about: " + sliderData[index].title);
+  }
+
+  setInterval(nextSlide, 4000);
+
+  updateSlider();
+
+</script>
+
+</body>
+</html>
